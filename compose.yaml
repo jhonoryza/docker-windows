@@ -4,8 +4,15 @@ services:
     container_name: windows
     environment:
       #VERSION: "xp"
-      VERSION: "7u"
+      #VERSION: "7u"
+      VERSION: "10l"
+      GPU: "Y"
+      RAM_SIZE: "8G"
+      CPU_CORES: "4"
+      USERNAME: "bill"
+      PASSWORD: "gates"
     devices:
+      - /dev/dri
       - /dev/kvm
       - /dev/net/tun
     cap_add:
@@ -17,5 +24,6 @@ services:
     volumes:
       - ./windows:/storage
       - ./shared:/shared
+      #- ./win10lite.iso:/boot.iso
     restart: always
     stop_grace_period: 2m
